@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stereovit"
+version = "0.1.0"
+description = "StereoViT: stereo matching with a plain vision transformer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "CC-BY-NC-4.0"}
+dependencies = [
+    "torch>=2.4",
+    "torchvision",
+    "numpy",
+    "Pillow",
+    "opencv-python",
+    "matplotlib",
+    "safetensors",
+    "huggingface_hub",
+    "pyyaml",
+    "h5py",
+]
+
+[project.urls]
+Repository = "https://github.com/cvg/stereovit"
+
+[tool.setuptools.packages.find]
+include = ["stereovit*"]

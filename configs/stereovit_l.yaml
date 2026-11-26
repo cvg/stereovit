@@ -1,0 +1,42 @@
+# StereoViT-L: ViT-L encoder (Depth Anything V2 Large), 8-block decoder (FreeFlow-L).
+# One stage on SynLarge at 952 x 1680 (68 x 120 tokens), 200k steps, batch 128 (released: 2 per GPU x 64 GPUs).
+model: {arch: vitl, dec_dim: 512, dec_depth: 8, dec_heads: 8, pos_grid: 148, bins: 128, bin_px: 8.0, prior_px: 120.0,
+        train_shape: [952, 1680]}
+init_weights: null              # null: Depth Anything V2 + FreeFlow pretrain (downloaded); or a StereoViT weights directory
+seed: 0
+grad_ckpt: false                # activation checkpointing (saves memory, ~30 % slower)
+data:
+  root: datasets
+  crop_hw: [952, 1680]
+  resize_crop: {p_full: 0.2, area: [0.25, 1.0], aspect: [1.2, 3.5]}
+  max_disp: 1016                # largest disparity the 128 x 8 px bins represent
+  num_workers: 16
+  datasets:                     # SynLarge (WAFT-Stereo) with TartanAir v2; FSD twice
+    - {name: fsd, repeat: 2}
+    - {name: tartanair_v2}
+    - {name: tartanground}
+    - {name: crestereo}
+    - {name: wmgstereo}
+    - {name: sceneflow}
+    - {name: fallingthings}
+    - {name: vkitti2}
+    - {name: unrealstereo4k}
+    - {name: sintelstereo}
+    - {name: instereo2k}
+    - {name: carlahighres}
+    - {name: spring}
+optim:
+  batch_size: 2                 # per GPU
+  accum_iter: 1
+  total_steps: 200000
+  lr: 1.0e-4                    # decoder, head and projection
+  encoder_lr_mult: 0.2          # ViT at 2e-5
+  new_params: [decoder.decoder_embed.]   # the new projection: own gradient-clipping group
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  clip_grad: 1.0
+log:
+  log_every: 50
+  ckpt_every: 500
+  val_every: 5000
+  val_sets: [eth3d, middlebury_H, kitti2015]

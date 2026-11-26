@@ -1,0 +1,45 @@
+# StereoViT-L-bench: StereoViT-L fine-tuned at 1456 x 2520 for the KITTI, Middlebury and Spring leaderboards
+# (WAFT-Stereo's Middlebury mixture + KITTI 2012 / 2015). 25k steps, batch 32 (released: 1 per GPU x 32 GPUs).
+model: {arch: vitl, dec_dim: 512, dec_depth: 8, dec_heads: 8, pos_grid: 148, bins: 128, bin_px: 8.0, prior_px: 120.0,
+        train_shape: [1456, 2520]}
+init_weights: stereovit-l       # stereovit-l (downloaded) or your StereoViT-L run, e.g. runs/L/final
+seed: 0
+grad_ckpt: false
+data:
+  root: datasets
+  crop_hw: [1456, 2520]
+  resize_crop: {p_full: 0.2, area: [0.25, 1.0], aspect: [1.2, 3.5]}
+  max_disp: 1016
+  num_workers: 16
+  datasets:
+    - {name: fsd}
+    - {name: fallingthings}
+    - {name: instereo2k, repeat: 50}
+    - {name: carlahighres, repeat: 50}
+    - {name: spring, repeat: 50}
+    - {name: crestereo}
+    - {name: unrealstereo4k, repeat: 50}
+    - {name: booster, repeat: 20}
+    - {name: middlebury_F, repeat: 200}
+    - {name: middlebury_H, repeat: 200}
+    - {name: middlebury_2021, repeat: 200}
+    - {name: middlebury_2014, repeat: 200}
+    - {name: middlebury_2005, repeat: 200}
+    - {name: middlebury_2006, repeat: 200}
+    - {name: kitti2015, repeat: 150}
+    - {name: kitti2012, repeat: 150}
+optim:
+  batch_size: 1                 # per GPU
+  accum_iter: 1
+  total_steps: 25000
+  lr: 2.0e-5
+  encoder_lr_mult: 0.2
+  new_params: [decoder.decoder_embed.]
+  weight_decay: 0.01
+  warmup_steps: 500
+  clip_grad: 1.0
+log:
+  log_every: 50
+  ckpt_every: 500
+  val_every: 2500
+  val_sets: [eth3d]
