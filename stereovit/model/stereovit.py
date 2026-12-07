@@ -114,10 +114,10 @@ class StereoViT(nn.Module):
         return load(name_or_path, device=device, dtype=dtype, compile=compile)
 
 
-    def infer(self, left, right, size="train"):
+    def infer(self, left, right, size="train", gray=False):
         """Rectified pair (uint8 RGB H x W x 3, or [B, 3, H, W] in [0, 255]) -> disparity (px), see stereovit.infer."""
         from ..inference import infer
-        return infer(self, left, right, size)
+        return infer(self, left, right, size, gray)
 
     def compile_forward(self, cudagraphs=True):
         """torch.compile the disparity path (fused kernels). cudagraphs=True ("reduce-overhead"): at a fixed input shape the

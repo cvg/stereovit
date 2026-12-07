@@ -82,6 +82,7 @@ def main(argv=None):
     ap.add_argument("--cy", type=float, default=None)
     ap.add_argument("--doffs", type=float, default=0.0, help="cx_right - cx_left (px), e.g. Middlebury")
     ap.add_argument("--max_depth", type=float, default=None, help="drop points farther than this (m)")
+    ap.add_argument("--gray", action="store_true", help="run on grayscale versions of both images (more stable on some cameras)")
     a = ap.parse_args(argv)
     if not (a.left and a.right):
         ap.error("give the left and right image paths")
@@ -124,9 +125,9 @@ def main(argv=None):
             else:
                 print(f"pair is rectified (median vertical offset {c.get('median_abs_dy', float('nan')):.2f} px)")
     if H is None:
-        disp = model.infer(left, right).cpu().numpy()
+        disp = model.infer(left, right, gray=a.gray).cpu().numpy()
     else:
-        disp_rect = model.infer(L, R).cpu().numpy()
+        disp_rect = model.infer(L, R, gray=a.gray).cpu().numpy()
         np.save(os.path.join(a.out, "disp_rectified.npy"), disp_rect)
         disp = to_original(disp_rect, H, left.shape)
 
