@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
+    <a href="https://arxiv.org/abs/2612.07985"><img src="https://img.shields.io/badge/arXiv-2612.07985-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
     <a href="https://kristen-z.github.io/projects/stereovit/"><img src="https://img.shields.io/badge/Project-Page-2ea44f?logo=googlechrome&logoColor=white" alt="Project page"></a>
     <a href="https://huggingface.co/spaces/Kristen-Z/StereoViT"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Space-yellow" alt="Demo"></a>
     <a href="https://huggingface.co/Kristen-Z/StereoViT"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-StereoViT-orange" alt="Models"></a>
@@ -134,7 +134,7 @@ Code and weights: [CC BY-NC 4.0](LICENSE) (non-commercial use).
 @article{zhang2026stereovit,
   title   = {StereoViT: Stereo Vision Transformer for Robust Robot Manipulation},
   author  = {Zhang, Dingxi and Gavryushin, Alexey and Schiele, Bernt and Pollefeys, Marc and Xu, Haofei},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.07985},
   year    = {2026}
 }
 ```

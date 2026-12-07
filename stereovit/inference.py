@@ -74,7 +74,8 @@ def _normalised(img, device):
 @torch.inference_mode()
 def infer(model, left, right, size="train"):
     """Rectified pair -> disparity [H, W] (or [B, H, W] for batched input), float32, positive px, left view.
-    size: 'train' (the model's training shape; reported results), 'native' (the input size), or (H, W)."""
+    size: 'train' (the model's training shape; reported results), 'native' (the input size), or (H, W).
+    Both views can also be given as grayscale (repeated to 3 channels); empirically this is more stable on some real cameras."""
     p = next(model.parameters())
     l, r = _normalised(left, p.device), _normalised(right, p.device)
     batched = left.ndim == 4
